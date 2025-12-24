@@ -1,0 +1,309 @@
+/* =========================================
+   1. CORE VARIABLES & RESET (Telegram Theme)
+   ========================================= */
+:root {
+    --bg-color: #0f1621;       /* Deepest Dark */
+    --sidebar-bg: #17212b;     /* Sidebar Dark */
+    --chat-bg: #0e1621;        /* Chat Background */
+    --accent: #3390ec;         /* Telegram Blue */
+    --accent-hover: #267fd1;
+    --msg-out: #2b5278;        /* Sent Message Bubble */
+    --msg-in: #182533;         /* Received Message Bubble */
+    --text-main: #ffffff;
+    --text-muted: #7a8fa6;
+    --border-color: rgba(0, 0, 0, 0.5);
+    --glass: rgba(23, 33, 43, 0.85);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    overflow: hidden; 
+}
+
+/* =========================================
+   2. APP LAYOUT & MOBILE LOGIC
+   ========================================= */
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sidebar (Left) */
+.sidebar {
+    width: 320px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+
+/* Chat Window (Right) */
+.chat-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--chat-bg);
+    position: relative;
+    z-index: 5;
+    background-image: radial-gradient(rgba(0,0,0,0.2) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+/* 📱 MOBILE RESPONSIVE ANIMATIONS (CHAT) */
+@media (max-width: 768px) {
+    .sidebar { width: 100% !important; position: absolute; height: 100%; }
+    .chat-window {
+        width: 100% !important;
+        position: absolute;
+        height: 100%;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    body.mobile-active .sidebar { transform: translateX(-20%); opacity: 0; }
+    body.mobile-active .chat-window { transform: translateX(0); }
+    
+    #back-btn { display: flex !important; }
+}
+
+/* =========================================
+   3. SIDEBAR COMPONENTS
+   ========================================= */
+.header-box {
+    padding: 15px;
+    background-color: var(--sidebar-bg);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#user-search {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #242f3d;
+    color: white;
+    margin-top: 10px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+#user-search:focus { background-color: #2b3949; }
+
+.user-list { flex: 1; overflow-y: auto; }
+
+.user-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+}
+.user-item:hover { background-color: #202b36; }
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent), #0088cc);
+    border-radius: 50%;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.dot {
+    width: 10px; height: 10px;
+    background: #555;
+    border-radius: 50%;
+    margin-left: auto;
+    border: 2px solid var(--sidebar-bg);
+}
+.dot.on {
+    background: #00e676;
+    box-shadow: 0 0 0 rgba(0, 230, 118, 0.4);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(0, 230, 118, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+}
+
+/* =========================================
+   4. CHAT AREA STYLES
+   ========================================= */
+.chat-header {
+    height: 60px;
+    padding: 0 15px;
+    background-color: var(--sidebar-bg);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.5);
+    z-index: 20;
+}
+
+#back-btn {
+    display: none;
+    background: none; border: none;
+    color: white; cursor: pointer;
+    margin-right: 10px; padding: 5px;
+}
+
+.message-area {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bubble {
+    padding: 8px 14px;
+    border-radius: 16px;
+    max-width: 75%;
+    position: relative;
+    word-wrap: break-word;
+    font-size: 1rem;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn { from { opacity: 0; transform: scale(0.9) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+.sent { background-color: var(--msg-out); align-self: flex-end; border-bottom-right-radius: 4px; }
+.received { background-color: var(--msg-in); align-self: flex-start; border-bottom-left-radius: 4px; }
+
+.ts {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    text-align: right;
+    margin-top: 4px;
+    margin-bottom: -4px;
+}
+
+/* =========================================
+   5. INPUT & ICONS
+   ========================================= */
+.input-zone {
+    padding: 10px 15px;
+    background-color: var(--sidebar-bg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#msg-in {
+    flex: 1;
+    background-color: #0e1621;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 24px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.icon-btn {
+    background: none; border: none;
+    color: var(--text-muted); cursor: pointer;
+    padding: 8px; border-radius: 50%;
+    transition: 0.2s; display: flex;
+    justify-content: center; align-items: center;
+}
+.icon-btn:hover { background-color: rgba(255,255,255,0.05); color: var(--accent); }
+.svg-icon { width: 24px; height: 24px; fill: currentColor; }
+#mic-btn:active .svg-icon { fill: #ff5c5c; transform: scale(1.2); }
+
+.emoji-picker {
+    position: absolute; bottom: 80px; left: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 15px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 100;
+}
+.emoji-picker.hidden { display: none; }
+.emoji-picker span { cursor: pointer; font-size: 1.6rem; transition: 0.1s; }
+.emoji-picker span:hover { transform: scale(1.2); }
+
+#lightbox {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none; align-items: center; justify-content: center;
+    z-index: 2000;
+}
+#lb-img { max-width: 95%; max-height: 95%; border-radius: 8px; box-shadow: 0 0 50px black; }
+
+/* =========================================
+   6. AUTH PAGES (Login/Register - Glass)
+   ========================================= */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f1621 0%, #1a2a3d 100%);
+    padding: 20px; /* Padding for mobile */
+}
+
+.auth-card {
+    background: rgba(36, 47, 61, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 25px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes floatUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+.auth-title { margin: 10px 0; font-size: 1.8rem; letter-spacing: 1px; color: white; }
+.auth-subtitle { color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem; }
+
+.auth-input {
+    width: 100%; padding: 16px; margin-bottom: 15px;
+    border-radius: 12px; border: 1px solid rgba(0,0,0,0.2);
+    background: rgba(0,0,0,0.3); color: white;
+    outline: none; font-size: 1rem; box-sizing: border-box;
+    transition: 0.3s;
+}
+.auth-input:focus { background: rgba(0,0,0,0.5); border-color: var(--accent); }
+
+.auth-btn {
+    width: 100%; padding: 16px; margin-top: 10px;
+    background: linear-gradient(90deg, var(--accent), #267fd1);
+    color: white; border: none; border-radius: 12px;
+    font-weight: bold; font-size: 1.1rem; cursor: pointer;
+    box-shadow: 0 5px 15px rgba(51, 144, 236, 0.3);
+    transition: 0.3s;
+}
+.auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(51, 144, 236, 0.4); }
+
+.auth-link { margin-top: 25px; display: block; font-size: 0.9rem; color: var(--text-muted); }
+.auth-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+/* 📱 MOBILE AUTH RESPONSIVENESS */
+@media (max-width: 480px) {
+    .auth-card { width: 100%; padding: 30px 20px; }
+    .auth-title { font-size: 1.6rem; }
+}

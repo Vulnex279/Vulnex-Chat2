@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Join • Vulnex</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="auth-card">
+        <svg viewBox="0 0 24 24" class="auth-logo" style="fill: #00a884; filter: drop-shadow(0 0 10px rgba(0, 168, 132, 0.4));">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        
+        <h1 class="auth-title" style="color: #00a884;">REGISTRY</h1>
+        <p class="auth-subtitle">Create Encrypted Identity</p>
+        
+        <form action="/register" method="POST">
+            <input type="text" name="username" class="auth-input" placeholder="Choose Codename" required autocomplete="off">
+            <input type="password" name="password" class="auth-input" placeholder="Set Passkey" required>
+            
+            <button type="submit" class="auth-btn" style="background: linear-gradient(90deg, #00a884, #008f6f); box-shadow: 0 10px 20px rgba(0, 168, 132, 0.3);">
+                Create ID
+            </button>
+        </form>
+        
+        <span class="auth-link">
+            Already Clearance? <a href="/login" style="color: #00a884; text-shadow: 0 0 10px rgba(0, 168, 132, 0.4);">Return to Login</a>
+        </span>
+    </div>
+</body>
+</html>
